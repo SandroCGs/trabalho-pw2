@@ -1,6 +1,7 @@
 package br.edu.ifrs.controller;
 
 import br.edu.ifrs.entity.Usuario;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -13,6 +14,7 @@ import static br.edu.ifrs.utils.SenhaUtils.geraHashSenha;
 public class AuthController {
 
     @POST
+    @Transactional
     @Path("/register")
     @Consumes(MediaType.APPLICATION_JSON)
     public Response register(Usuario usuario){

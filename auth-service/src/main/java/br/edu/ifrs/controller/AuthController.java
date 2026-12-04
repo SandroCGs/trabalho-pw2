@@ -1,6 +1,7 @@
 package br.edu.ifrs.controller;
 
 import br.edu.ifrs.dto.LoginRequest;
+import br.edu.ifrs.dto.ValidateResponse;
 import br.edu.ifrs.entity.Usuario;
 import io.quarkus.security.Authenticated;
 import io.smallrye.jwt.build.Jwt;
@@ -55,6 +56,6 @@ public class AuthController {
     @Path("/validate")
     @Authenticated
     public Response validate(@Context JsonWebToken jwt){
-        return Response.ok(jwt.getSubject()).build();
+        return Response.ok(new ValidateResponse(jwt.getSubject(), Long.parseLong(jwt.getClaim("id").toString()))).build();
     }
 }

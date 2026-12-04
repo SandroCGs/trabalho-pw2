@@ -1,5 +1,6 @@
 package br.edu.ifrs.client;
 
+import br.edu.ifrs.dto.ValidateResponse;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
@@ -12,6 +13,6 @@ public interface AuthClient {
 
     @GET
     @Path("/validate")
-    public Response validate(@HeaderParam("Authorization") String token);
+    public ValidateResponse validate(@HeaderParam("Authorization") String token);
 
 }

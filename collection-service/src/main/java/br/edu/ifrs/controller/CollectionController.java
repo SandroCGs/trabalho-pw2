@@ -2,6 +2,7 @@ package br.edu.ifrs.controller;
 
 import br.edu.ifrs.client.AuthClient;
 import br.edu.ifrs.dto.AdicionarCartaRequest;
+import br.edu.ifrs.dto.ValidateResponse;
 import br.edu.ifrs.entity.CartaColecao;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -24,11 +25,8 @@ public class CollectionController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response listAll(@HeaderParam("Authorization") String token){
         try{
-            Response authResponse = authClient.validate(token);
-            if(authResponse.getStatus() == 200){
-                return Response.ok(CartaColecao.listAll()).build();
-            }
-            return Response.status(Response.Status.FORBIDDEN).build();
+            ValidateResponse userAuth = authClient.validate(token);
+            return Response.ok(CartaColecao.list("idUsuario", userAuth.id())).build();
         } catch (WebApplicationException e){
             return Response.status(Response.Status.UNAUTHORIZED).build();
         }
@@ -37,9 +35,15 @@ public class CollectionController {
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
-    public Response add(AdicionarCartaRequest cartaRequest){
-        CartaColecao cartaColecao = new CartaColecao(1L, cartaRequest.idScryfall(), cartaRequest.quantidade(), LocalDate.now());
-        cartaColecao.persist();
-        return Response.status( Response.Status.CREATED).build();
+    public Response add(@HeaderParam("Authorization") String token, AdicionarCartaRequest cartaRequest){
+        try{
+            ValidateResponse userAuth = authClient.validate(token);
+            CartaColecao cartaColecao = new CartaColecao(userAuth.id(), cartaRequest.idScryfall(), cartaRequest.quantidade(), LocalDate.now());
+            cartaColecao.persist();
+            return Response.status( Response.Status.CREATED).build();
+
+        } catch (WebApplicationException e) {
+            return Response.status(Response.Status.UNAUTHORIZED).build();
+        }
     }
 }

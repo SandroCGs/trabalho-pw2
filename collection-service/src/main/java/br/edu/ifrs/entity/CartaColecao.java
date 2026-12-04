@@ -6,9 +6,9 @@ import java.time.LocalDate;
 
 @Entity
 public class CartaColecao extends PanacheEntity {
-    public long idUsuario;
-    public long idScryfall;
-    public int quantidade;
+    public Long idUsuario;
+    public Long idScryfall;
+    public Integer quantidade;
     public LocalDate dataAdicao;
 
     public CartaColecao(){}
